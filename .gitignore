@@ -1,0 +1,140 @@
+# ==========================================================
+# 🧠 INSTRUCIÓNS PARA ACTUALIZAR O .gitignore EN GIT / GITHUB
+# ----------------------------------------------------------
+# Se xa subiches a GitHub ficheiros ou carpetas que agora 
+# queres ignorar (por exemplo build/, .dart_tool/, .vscode/, etc.),
+# segue estes pasos no terminal de VS Code, dende a raíz do proxecto:
+#
+#   1️⃣  git rm -r --cached .
+#       → Elimina todos os ficheiros do control de versión 
+#         (non os borra do disco).
+#
+#   2️⃣  git add .
+#       → Engade de novo todo o proxecto, pero agora respectando
+#         as novas regras do .gitignore.
+#
+#   3️⃣  git commit -m "Actualizar .gitignore e eliminar ficheiros ignorados"
+#       → Crea un commit cos cambios.
+#
+#   4️⃣  git push origin main
+#       → Sobe os cambios ao repositorio remoto (GitHub).
+#
+# ✅  Despois diso, as carpetas e ficheiros indicados no .gitignore 
+#     desaparecerán de GitHub, pero seguirán no teu ordenador.
+# ==========================================================
+
+
+# ==========================================================
+# 📦 SECCIÓN: Flutter / Dart
+# ----------------------------------------------------------
+# Carpetas xeradas automaticamente por Flutter ou Dart.
+# Non se deben subir porque se rexeneran ao compilar.
+# ==========================================================
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.pub-cache/
+pubspec.lock
+
+# En caso de empregar build_runner ou freezed para xerar código.
+*.g.dart
+*.freezed.dart
+
+
+# ==========================================================
+# 🧱 SECCIÓN: IDEs e configuración persoal
+# ----------------------------------------------------------
+# Arquivos locais de configuración (VS Code, Android Studio...).
+# Poden conter rutas ou axustes persoais.
+# ==========================================================
+.idea/
+.vscode/
+*.iml
+
+
+# ==========================================================
+# 🧩 SECCIÓN: Android
+# ----------------------------------------------------------
+# Ficheiros temporais e de configuración local do SDK de Android.
+# Non se deben compartir no repositorio.
+# ==========================================================
+android/.gradle/
+android/app/build/
+android/local.properties     # Contén rutas locais de SDK
+android/key.properties       # Pode conter claves ou contrasinais
+
+
+# ==========================================================
+# 🍎 SECCIÓN: iOS / macOS
+# ----------------------------------------------------------
+# Xerados por Xcode ou CocoaPods. Pódense rexenerar con:
+#   flutter build ios
+# ==========================================================
+ios/Pods/
+ios/Flutter/.last_build_id
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/ServiceDefinitions.json
+ios/Runner/GeneratedPluginRegistrant.*
+macos/Flutter/GeneratedPluginRegistrant.*
+macos/Pods/
+
+
+# ==========================================================
+# 💻 SECCIÓN: Windows / Linux
+# ----------------------------------------------------------
+# Carpetas efémeras xeradas ao compilar aplicacións de escritorio.
+# ==========================================================
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+
+
+# ==========================================================
+# 🌐 SECCIÓN: Web
+# ----------------------------------------------------------
+# Carpetas e ficheiros xerados para a versión web do proxecto.
+# ==========================================================
+web/.dart_tool/
+web/.firebase/
+
+
+# ==========================================================
+# 🔒 SECCIÓN: Outros ficheiros temporais
+# ----------------------------------------------------------
+# Ficheiros comúns de instalacións, logs e copias temporais.
+# ==========================================================
+*.lock
+*.log
+*.tmp
+*.bak
+
+
+# ==========================================================
+# 🧰 SECCIÓN: Sistema operativo
+# ----------------------------------------------------------
+# Ficheiros ocultos creados por macOS ou Windows.
+# ==========================================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+
+# ==========================================================
+# 🧾 SECCIÓN: Outros opcionais
+# ----------------------------------------------------------
+# Ficheiros sensibles (Firebase, claves, variables de entorno).
+# Nunca se deben subir a GitHub.
+# ==========================================================
+# Se usas Firebase CLI ou Google Services
+google-services.json
+GoogleService-Info.plist
+
+# Se usas configuracións locais ou chaves privadas (.env, certificados)
+.env
+*.env
+*.keystore
+*.pem
+*.p12
